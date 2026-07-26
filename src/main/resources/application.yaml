@@ -1,0 +1,13 @@
+server:
+  port: 8085
+
+spring:
+  application:
+    name: vizu-gateway
+
+eureka:
+  client:
+    eureka-service-url:
+      defaultZone: 'http://localhost:8761/eureka'
+    instance:
+      hostname: localhost
