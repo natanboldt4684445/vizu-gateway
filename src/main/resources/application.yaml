@@ -1,13 +1,57 @@
 server:
   port: 8085
 
+app:
+  jwt:
+    secret: ${JWT_SECRET:dev-only-change-this-secret-to-at-least-32-bytes}
+
 spring:
   application:
     name: vizu-gateway
+  cloud:
+    gateway:
+      server:
+        webmvc:
+          routes:
+          - id: identidade
+            uri: lb://identidade
+            predicates:
+              - Path=/api/v1/identidade/**
+            filters:
+              - StripPrefix=3
+          - id: agendamento
+            uri: lb://agendamento
+            predicates:
+              - Path=/api/v1/agendamento/**
+            filters:
+              - StripPrefix=3
+          - id: notificacao
+            uri: lb://notificacao
+            predicates:
+              - Path=/api/v1/notificacao/**
+            filters:
+              - StripPrefix=3
+          - id: upload
+            uri: lb://upload
+            predicates:
+              - Path=/api/v1/upload/**
+            filters:
+              - StripPrefix=3
+  jackson:
+    default-property-inclusion: non_null
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never
 
 eureka:
   client:
-    eureka-service-url:
+    service-url:
       defaultZone: 'http://localhost:8761/eureka'
-    instance:
-      hostname: localhost
+  instance:
+    hostname: localhost
